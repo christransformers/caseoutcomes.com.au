@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Jurisdictions on Case Outcomes Australia | Open Australian Legal Corpus</title>
+    <link>https://www.caseoutcomes.com.au/jurisdictions/</link>
+    <description>Recent content in Jurisdictions on Case Outcomes Australia | Open Australian Legal Corpus</description>
+    <generator>Hugo</generator>
+    <language>en-au</language>
+    <atom:link href="https://www.caseoutcomes.com.au/jurisdictions/index.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>
