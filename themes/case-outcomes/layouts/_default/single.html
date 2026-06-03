@@ -1,0 +1,18 @@
+{{ define "main" }}
+<main class="container">
+  <article class="doc" itemscope itemtype="https://schema.org/LegalDocument">
+    <h1 itemprop="name">{{ .Title }}</h1>
+    <div class="meta">
+      <span class="badge">{{ .Params.jurisdiction | default "jurisdiction" }}</span>
+      <span class="badge">{{ .Params.type | default "doc" | humanize }}</span>
+      <span class="badge">{{ .Params.source | default "source" | humanize }}</span>
+      <span class="badge">Date: {{ .Params.date | default "n/a" }}</span>
+      <span class="badge">Citation: {{ .Params.citation | default "-" }}</span>
+    </div>
+    {{ with .Params.url }}<p class="meta">Source URL: <a href="{{ . }}" target="_blank" rel="noopener">{{ . }}</a></p>{{ end }}
+    <div itemprop="text" style="white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);padding:18px;border-radius:12px;margin-top:12px">{{ .Content }}</div>
+  </article>
+</main>
+{{ end }}
+{{ template "partials/header.html" . }}
+{{ template "partials/footer.html" . }}

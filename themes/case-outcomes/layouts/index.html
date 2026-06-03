@@ -1,0 +1,66 @@
+{{ define "main" }}
+<main class="container">
+  <section style="margin-bottom:24px">
+    <div class="grid cards cards-3">
+      <div class="card">
+        <div style="font-size:28px">📚</div>
+        <strong>232k+ documents</strong>
+        <div class="meta">Legislation, regulation, case law and bills across seven Australian jurisdictions.</div>
+      </div>
+      <div class="card">
+        <div style="font-size:28px">🧭</div>
+        <strong>Jurisdiction search</strong>
+        <div class="meta">Commonwealth and every state and territory backed by faceted taxonomies.</div>
+      </div>
+      <div class="card">
+        <div style="font-size:28px">⚡</div>
+        <strong>Static, fast, open</strong>
+        <div class="meta">Built with Hugo for fast answer indexing by search and retrieval tools.</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="margin-bottom:22px">
+    <h2 style="margin-top:0">Recent entries</h2>
+    <div class="grid cards">
+      {{ range first 12 .Site.RegularPages }}
+        <a class="card" href="{{ .RelPermalink }}">
+          <div><strong>{{ .Title }}</strong></div>
+          <div class="meta">
+            <span class="badge">{{ .Params.jurisdiction }}</span>
+            <span class="badge">{{ .Params.type }}</span>
+            <span class="badge">{{ .Params.date }}</span>
+          </div>
+          <div class="meta">{{ .Summary | plainify | truncate 180 }}</div>
+        </a>
+      {{ end }}
+    </div>
+  </section>
+
+  <section>
+    <h2>Browse by taxonomy</h2>
+    <div class="grid cards">
+      {{ range .Site.Taxonomies.jurisdictions }}
+        <a class="card" href="{{ .Page.RelPermalink }}">
+          <div><strong>{{ .Page.Title }}</strong></div>
+          <div class="meta">{{ .Count }} case{{ if ne .Count 1 }}s{{ end }}</div>
+        </a>
+      {{ end }}
+      {{ range .Site.Taxonomies.sources }}
+        <a class="card" href="{{ .Page.RelPermalink }}">
+          <div><strong>{{ .Page.Title }}</strong></div>
+          <div class="meta">{{ .Count }} case{{ if ne .Count 1 }}s{{ end }}</div>
+        </a>
+      {{ end }}
+      {{ range .Site.Taxonomies.types }}
+        <a class="card" href="{{ .Page.RelPermalink }}">
+          <div><strong>{{ .Page.Title }}</strong></div>
+          <div class="meta">{{ .Count }} case{{ if ne .Count 1 }}s{{ end }}</div>
+        </a>
+      {{ end }}
+    </div>
+  </section>
+</main>
+{{ end }}
+{{ template "partials/header.html" . }}
+{{ template "partials/footer.html" . }}

@@ -1,0 +1,78 @@
+baseURL = "https://www.caseoutcomes.com.au/"
+languageCode = "en-au"
+title = "Case Outcomes Australia | Open Australian Legal Corpus"
+theme = "case-outcomes"
+publishDir = "public"
+enableRobotsTXT = true
+buildDrafts = false
+buildFuture = false
+buildExpired = false
+pygmentsStyle = "monokai"
+pygmentsCodeFences = true
+
+[params]
+  description = "Australia's largest open legal case database. Searchable judgements, legislation and tribunal decisions from every Australian jurisdiction."
+  author = "Case Outcomes"
+  images = ["/img/og-image.png"]
+  mainSections = ["cases"]
+  caseOutcomesDefaultLimit = 25
+  caseOutcomesPageSize = 50
+
+  [params.seo]
+    ogType = "website"
+    twitterSite = "@caseoutcomes"
+    twitterCard = "summary_large_image"
+
+  [params.schema]
+    type = "LegalService"
+    legalName = "Case Outcomes Australia"
+    url = "https://www.caseoutcomes.com.au/"
+
+[taxonomies]
+  tag = "tags"
+  jurisdiction = "jurisdictions"
+  type = "types"
+  source = "sources"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  section = ["HTML", "RSS"]
+  taxonomy = ["HTML", "RSS"]
+
+[mediaTypes."application/manifest+json"]
+suffixes = ["webmanifest"]
+
+[outputFormats.Webmanifest]
+name = "Webmanifest"
+mediaType = "application/manifest+json"
+rel = "manifest"
+
+[privacy]
+  [privacy.disqus]
+    disable = true
+  [privacy.instagram]
+    disable = true
+  [privacy.twitter]
+    disable = true
+  [privacy.vimeo]
+    disable = true
+  [privacy.youtube]
+    disable = true
+
+[related]
+  threshold = 80
+  includeNewer = true
+  toLower = true
+
+[[related.indices]]
+  name = "jurisdictions"
+  weight = 200
+
+[[related.indices]]
+  name = "tags"
+  weight = 150
+
+[[related.indices]]
+  name = "types"
+  weight = 100
+

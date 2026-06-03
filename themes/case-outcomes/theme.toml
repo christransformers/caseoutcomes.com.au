@@ -1,0 +1,8 @@
+name = "Case Outcomes"
+license = "MIT"
+licenselink = "https://github.com/caseoutcomes/static"
+description = "Fast static legal database theme."
+homepage = "https://www.caseoutcomes.com.au/"
+tags = ["legal", "australia", "database"]
+features = ["cases", "search", "taxonomies"]
+min_version = "0.154.0"

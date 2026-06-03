@@ -1,0 +1,16 @@
+{{ define "main" }}
+<main class="container">
+  <h1>{{ .Title }}</h1>
+  <p class="lead">{{ .Description | default "Browse terms in this taxonomy." }}</p>
+  <div class="grid cards">
+    {{ range .Data.Terms.Ordered }}
+      <a class="card" href="{{ .Page.RelPermalink }}">
+        <div><strong>{{ .Page.Title }}</strong></div>
+        <div class="meta">{{ .Count }} document{{ if ne .Count 1 }}s{{ end }}</div>
+      </a>
+    {{ end }}
+  </div>
+</main>
+{{ end }}
+{{ template "partials/header.html" . }}
+{{ template "partials/footer.html" . }}

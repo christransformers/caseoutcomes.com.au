@@ -1,0 +1,22 @@
+{{ define "main" }}
+<main class="container">
+  <h1>{{ .Title }}</h1>
+  <p class="lead">{{ .Description | default (printf "Browse %d indexed legal documents in this section." (len .Pages)) }}</p>
+  <div class="grid cards">
+    {{ range .Pages }}
+      <a class="card" href="{{ .RelPermalink }}">
+        <div><strong>{{ .Title }}</strong></div>
+        <div class="meta">
+          <span class="badge">{{ .Params.jurisdiction }}</span>
+          <span class="badge">{{ .Params.type }}</span>
+          <span class="badge">{{ .Params.date }}</span>
+        </div>
+        <div class="meta">{{ .Summary | plainify | truncate 180 }}</div>
+      </a>
+    {{ end }}
+  </div>
+  {{ template "_internal/pagination.html" . }}
+</main>
+{{ end }}
+{{ template "partials/header.html" . }}
+{{ template "partials/footer.html" . }}

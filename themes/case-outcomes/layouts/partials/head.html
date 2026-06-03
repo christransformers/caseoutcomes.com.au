@@ -1,0 +1,19 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if not .IsHome }}{{ .Title }} | {{ end }}Case Outcomes Australia</title>
+<meta name="description" content="{{ .Description | default .Params.description | default "Open Australian legal case database" }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="stylesheet" href="/css/main.css">
+{{ if .IsHome }}
+<link rel="alternate" type="application/rss+xml" title="Case Outcomes" href="/index.xml">
+{{ else }}
+<link rel="alternate" type="application/rss+xml" title="{{ .Title }}" href="{{ .RelPermalink }}index.xml">
+{{ end }}
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"Case Outcomes Australia",
+  "url":"https://www.caseoutcomes.com.au/"
+}
+</script>
